@@ -1,5 +1,5 @@
 import ASCII
-import Byte
+public import Byte
 import Standard_Library_Extensions
 
 extension IETF.RFC.`4122` {
@@ -63,14 +63,29 @@ extension IETF.RFC.`4122`.UUID: Hashable {
 
 extension IETF.RFC.`4122`.UUID {
 
+    public subscript(index: Ordinal) -> UInt8 {
+        get {
+            precondition(index < 16, "UUID byte index out of range")
+            let offset = Int(bitPattern: index)
+            return Swift::withUnsafeBytes(of: bytes) { unsafe $0[offset] }
+        }
+        set {
+            precondition(index < 16, "UUID byte index out of range")
+            let offset = Int(bitPattern: index)
+            Swift::withUnsafeMutableBytes(of: &bytes) { unsafe $0[offset] = newValue }
+        }
+    }
+
+    @available(*, deprecated, message: "rewrite: [Ordinal(UInt($0))]")
+    @_disfavoredOverload
     public subscript(index: Int) -> UInt8 {
         get {
             precondition(index >= 0 && index < 16, "UUID byte index out of range")
-            return Swift::withUnsafeBytes(of: bytes) { unsafe $0[index] }
+            return self[Ordinal(UInt(index))]
         }
         set {
             precondition(index >= 0 && index < 16, "UUID byte index out of range")
-            Swift::withUnsafeMutableBytes(of: &bytes) { unsafe $0[index] = newValue }
+            self[Ordinal(UInt(index))] = newValue
         }
     }
 
@@ -114,6 +129,20 @@ extension IETF.RFC.`4122`.UUID {
         }
     }
 
+    /// The scalar that starts at a UTF-8 byte offset of `string`, decoded from its UTF-8 bytes.
+    ///
+    /// The offset is the first byte that is not a hexadecimal digit. Every byte before it is
+    /// ASCII, so the offset is the first byte of a scalar.
+    private static func character(at offset: Int, in string: Swift::String) -> Character {
+        let utf8 = string.utf8
+        var iterator = utf8[utf8.index(utf8.startIndex, offsetBy: offset)...].makeIterator()
+        var decoder = Unicode.UTF8()
+        guard case .scalarValue(let scalar) = decoder.decode(&iterator) else {
+            return "\u{FFFD}"
+        }
+        return Character(scalar)
+    }
+
     @inline(always)
     private static func parseHyphenatedUTF8(
         _ codes: [ASCII.Code],
@@ -127,9 +156,7 @@ extension IETF.RFC.`4122`.UUID {
             else {
 
                 let failPos = codes[highPos].hexValue == nil ? highPos : lowPos
-                let utf8 = originalString.utf8
-                let scalar = originalString.unicodeScalars[utf8.index(utf8.startIndex, offsetBy: failPos)]
-                throw .invalidCharacter(Character(scalar), at: failPos)
+                throw .invalidCharacter(character(at: failPos, in: originalString), at: failPos)
             }
             return (high << 4) | low
         }
@@ -174,9 +201,7 @@ extension IETF.RFC.`4122`.UUID {
             else {
 
                 let failPos = codes[highPos].hexValue == nil ? highPos : lowPos
-                let utf8 = originalString.utf8
-                let scalar = originalString.unicodeScalars[utf8.index(utf8.startIndex, offsetBy: failPos)]
-                throw .invalidCharacter(Character(scalar), at: failPos)
+                throw .invalidCharacter(character(at: failPos, in: originalString), at: failPos)
             }
             return (high << 4) | low
         }
