@@ -122,11 +122,11 @@ extension IETF.RFC.`4122`.UUID {
 
         @inline(always)
         func byte(at highPos: Int, _ lowPos: Int) throws(Error) -> UInt8 {
-            guard let high = codes[highPos].hexValue,
-                let low = codes[lowPos].hexValue
+            guard let high = ASCII.Hexadecimal.value(codes[highPos]),
+                let low = ASCII.Hexadecimal.value(codes[lowPos])
             else {
 
-                let failPos = codes[highPos].hexValue == nil ? highPos : lowPos
+                let failPos = ASCII.Hexadecimal.value(codes[highPos]) == nil ? highPos : lowPos
                 let utf8 = originalString.utf8
                 let scalar = originalString.unicodeScalars[utf8.index(utf8.startIndex, offsetBy: failPos)]
                 throw .invalidCharacter(Character(scalar), at: failPos)
@@ -169,11 +169,11 @@ extension IETF.RFC.`4122`.UUID {
     ) throws(Error) -> Self {
         @inline(always)
         func byte(at highPos: Int, _ lowPos: Int) throws(Error) -> UInt8 {
-            guard let high = codes[highPos].hexValue,
-                let low = codes[lowPos].hexValue
+            guard let high = ASCII.Hexadecimal.value(codes[highPos]),
+                let low = ASCII.Hexadecimal.value(codes[lowPos])
             else {
 
-                let failPos = codes[highPos].hexValue == nil ? highPos : lowPos
+                let failPos = ASCII.Hexadecimal.value(codes[highPos]) == nil ? highPos : lowPos
                 let utf8 = originalString.utf8
                 let scalar = originalString.unicodeScalars[utf8.index(utf8.startIndex, offsetBy: failPos)]
                 throw .invalidCharacter(Character(scalar), at: failPos)
