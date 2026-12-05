@@ -1,6 +1,6 @@
 import Testing
 
-@testable import RFC_4122
+@testable import IETF_RFC_4122
 
 enum `IETF.RFC.4122.UUID Invalid Character Tests` {}
 

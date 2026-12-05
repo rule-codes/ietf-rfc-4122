@@ -13,8 +13,8 @@ let package = Package(
     ],
     products: [
         .library(
-            name: "RFC 4122",
-            targets: ["RFC 4122"]
+            name: "IETF RFC 4122",
+            targets: ["IETF RFC 4122"]
         )
     ],
     dependencies: [
@@ -38,7 +38,7 @@ let package = Package(
     ],
     targets: [
         .target(
-            name: "RFC 4122",
+            name: "IETF RFC 4122",
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(name: "ASCII", package: "ascii"),
@@ -51,9 +51,9 @@ let package = Package(
             ]
         ),
         .testTarget(
-            name: "RFC 4122 Tests",
+            name: "IETF RFC 4122 Tests",
             dependencies: [
-                .target(name: "RFC 4122")
+                .target(name: "IETF RFC 4122")
             ],
             exclude: [
                 "IETF.RFC.4122.UUID Foundation Comparison Tests.swift"

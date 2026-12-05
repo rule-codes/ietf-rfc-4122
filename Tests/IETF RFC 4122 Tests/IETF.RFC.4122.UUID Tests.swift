@@ -1,6 +1,6 @@
 import Testing
 
-@testable import RFC_4122
+@testable import IETF_RFC_4122
 
 enum `IETF.RFC.4122.UUID Tests` {}
 
@@ -54,9 +54,9 @@ extension `IETF.RFC.4122.UUID Tests`.Test.Unit {
     @Test
     func `Byte subscript access`() throws {
         let uuid = try IETF.RFC.`4122`.UUID("550e8400-e29b-41d4-a716-446655440000")
-        #expect(uuid[0] == 0x55)
-        #expect(uuid[1] == 0x0e)
-        #expect(uuid[15] == 0x00)
+        #expect(uuid[0 as Ordinal] == 0x55)
+        #expect(uuid[1 as Ordinal] == 0x0e)
+        #expect(uuid[15 as Ordinal] == 0x00)
     }
 
     @Test
@@ -101,7 +101,7 @@ extension `IETF.RFC.4122.UUID Tests`.Test.Unit {
     @Test
     func `Uppercase format`() throws {
         let uuid = try IETF.RFC.`4122`.UUID("550e8400-e29b-41d4-a716-446655440000")
-        #expect(uuid.string(.hyphenated, uppercase: true) == "550E8400-E29B-41D4-A716-446655440000")
+        #expect(uuid.string(.hyphenated, case: .upper) == "550E8400-E29B-41D4-A716-446655440000")
     }
 
     @Test
@@ -137,10 +137,10 @@ extension `IETF.RFC.4122.UUID Tests`.Test.Unit {
         let uuid = try IETF.RFC.`4122`.UUID("6ba7b810-9dad-11d1-80b4-00c04fd430c8")
         #expect(uuid.version == .v1)
         #expect(uuid.variant == .rfc4122)
-        #expect(uuid[0] == 0x6b)
-        #expect(uuid[1] == 0xa7)
-        #expect(uuid[2] == 0xb8)
-        #expect(uuid[3] == 0x10)
+        #expect(uuid[0 as Ordinal] == 0x6b)
+        #expect(uuid[1 as Ordinal] == 0xa7)
+        #expect(uuid[2 as Ordinal] == 0xb8)
+        #expect(uuid[3 as Ordinal] == 0x10)
     }
 
     @Test
@@ -261,7 +261,7 @@ extension `IETF.RFC.4122.UUID Tests`.Test.`Edge Case` {
             #expect(text == text.lowercased())
             #expect(text.count == 36)
             #expect(try IETF.RFC.`4122`.UUID(text) == uuid)
-            #expect(try IETF.RFC.`4122`.UUID(uuid.string(.hyphenated, uppercase: true)) == uuid)
+            #expect(try IETF.RFC.`4122`.UUID(uuid.string(.hyphenated, case: .upper)) == uuid)
         }
     }
 
@@ -447,12 +447,12 @@ extension `IETF.RFC.4122.UUID Tests`.Test.Unit {
     func `v4 preserves random bits correctly`() {
         let uuid = IETF.RFC.`4122`.UUID.v4(using: MockRandom(pattern: 0xFF))
 
-        #expect(uuid[6] == 0x4F)
+        #expect(uuid[6 as Ordinal] == 0x4F)
 
-        #expect(uuid[8] == 0xBF)
+        #expect(uuid[8 as Ordinal] == 0xBF)
 
         for i in [0, 1, 2, 3, 4, 5, 7, 9, 10, 11, 12, 13, 14, 15] {
-            #expect(uuid[i] == 0xFF)
+            #expect(uuid.byteArray[i] == 0xFF)
         }
     }
 

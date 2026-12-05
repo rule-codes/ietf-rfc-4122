@@ -1,9 +1,9 @@
-import ASCII
+public import ASCII
 
 extension IETF.RFC.`4122`.UUID: CustomStringConvertible {
 
     public var description: String {
-        string(.hyphenated, uppercase: false)
+        string(.hyphenated)
     }
 }
 
@@ -16,15 +16,16 @@ extension IETF.RFC.`4122`.UUID {
         case compact
     }
 
-    public func string(_ format: Format, uppercase: Bool = false) -> String {
+    @available(*, deprecated, message: "rewrite: string($0, case: $1 ? .upper : .lower)")
+    public func string(_ format: Format, uppercase: Bool) -> String {
+        string(format, case: uppercase ? .upper : .lower)
+    }
+
+    public func string(_ format: Format, case letterCase: ASCII.Case = .lower) -> String {
 
         @inline(always)
         func hex(_ nibble: UInt8) -> UInt8 {
-            let code =
-                uppercase
-                ? ASCII.Hexadecimal.code(nibble, case: .upper)
-                : ASCII.Hexadecimal.code(nibble, case: .lower)
-            guard let code else {
+            guard let code = ASCII.Hexadecimal.code(nibble, case: letterCase) else {
                 preconditionFailure("A nibble is below 16, so it always has a hexadecimal digit")
             }
             return code.underlying

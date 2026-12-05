@@ -3,7 +3,7 @@ import Foundation
 import Testing
 import Time
 
-@testable import RFC_4122
+@testable import IETF_RFC_4122
 
 extension `IETF.RFC.4122.UUID Tests`.Test {
     @Suite(.serialized)
@@ -18,7 +18,7 @@ extension `IETF.RFC.4122.UUID Tests`.Test.`Foundation Comparison` {
         let rfc4122 = Benchmark.measure(
             iterations: 1000,
             warmup: 100,
-            name: "RFC_4122.UUID parsing"
+            name: "IETF_RFC_4122.UUID parsing"
         ) {
             do throws(IETF.RFC.`4122`.UUID.Error) {
                 _ = try IETF.RFC.`4122`.UUID(input)
@@ -40,7 +40,7 @@ extension `IETF.RFC.4122.UUID Tests`.Test.`Foundation Comparison` {
     func `Parse batch: IETF.RFC.4122.UUID vs Foundation.UUID (1000 UUIDs)`() {
         let input = "550e8400-e29b-41d4-a716-446655440000"
 
-        let rfc4122 = Benchmark.measure(iterations: 10, warmup: 2, name: "RFC_4122 parse x1000") {
+        let rfc4122 = Benchmark.measure(iterations: 10, warmup: 2, name: "IETF_RFC_4122 parse x1000") {
             for _ in 0..<1000 {
                 do throws(IETF.RFC.`4122`.UUID.Error) {
                     _ = try IETF.RFC.`4122`.UUID(input)
@@ -71,7 +71,7 @@ extension `IETF.RFC.4122.UUID Tests`.Test.`Foundation Comparison` {
         let rfc4122 = Benchmark.measure(
             iterations: 1000,
             warmup: 100,
-            name: "RFC_4122.UUID formatting"
+            name: "IETF_RFC_4122.UUID formatting"
         ) {
             _ = rfc4122UUID.description
         }
@@ -92,7 +92,7 @@ extension `IETF.RFC.4122.UUID Tests`.Test.`Foundation Comparison` {
         let rfc4122UUID = try IETF.RFC.`4122`.UUID("550e8400-e29b-41d4-a716-446655440000")
         let foundationUUID = Foundation.UUID(uuidString: "550e8400-e29b-41d4-a716-446655440000")!
 
-        let rfc4122 = Benchmark.measure(iterations: 1000, warmup: 100, name: "RFC_4122 lowercase") {
+        let rfc4122 = Benchmark.measure(iterations: 1000, warmup: 100, name: "IETF_RFC_4122 lowercase") {
             _ = rfc4122UUID.description
         }
 
@@ -108,7 +108,7 @@ extension `IETF.RFC.4122.UUID Tests`.Test.`Foundation Comparison` {
             "Lowercase Formatting",
             rfc4122: rfc4122,
             foundation: foundation,
-            note: "RFC_4122 native lowercase vs Foundation + .lowercased()"
+            note: "IETF_RFC_4122 native lowercase vs Foundation + .lowercased()"
         )
     }
 }
@@ -116,7 +116,7 @@ extension `IETF.RFC.4122.UUID Tests`.Test.`Foundation Comparison` {
 extension `IETF.RFC.4122.UUID Tests`.Test.`Foundation Comparison` {
     @Test
     func `Random generation: IETF.RFC.4122.UUID vs Foundation.UUID`() {
-        let rfc4122 = Benchmark.measure(iterations: 1000, warmup: 100, name: "RFC_4122.UUID.v4") {
+        let rfc4122 = Benchmark.measure(iterations: 1000, warmup: 100, name: "IETF_RFC_4122.UUID.v4") {
             do throws(SystemRandom.RandomError) {
                 _ = try IETF.RFC.`4122`.UUID.v4(using: SystemRandom())
             } catch {}
@@ -133,7 +133,7 @@ extension `IETF.RFC.4122.UUID Tests`.Test.`Foundation Comparison` {
     func `Random generation batch: 1000 UUIDs`() {
         let random = SystemRandom()
 
-        let rfc4122 = Benchmark.measure(iterations: 10, warmup: 2, name: "RFC_4122 v4 x1000") {
+        let rfc4122 = Benchmark.measure(iterations: 10, warmup: 2, name: "IETF_RFC_4122 v4 x1000") {
             for _ in 0..<1000 {
                 do throws(SystemRandom.RandomError) {
                     _ = try IETF.RFC.`4122`.UUID.v4(using: random)
@@ -163,7 +163,7 @@ extension `IETF.RFC.4122.UUID Tests`.Test.`Foundation Comparison` {
         let found1 = Foundation.UUID(uuidString: "550e8400-e29b-41d4-a716-446655440000")!
         let found2 = Foundation.UUID(uuidString: "550e8400-e29b-41d4-a716-446655440000")!
 
-        let rfc4122 = Benchmark.measure(iterations: 1000, warmup: 100, name: "RFC_4122 equality") {
+        let rfc4122 = Benchmark.measure(iterations: 1000, warmup: 100, name: "IETF_RFC_4122 equality") {
             _ = rfc1 == rfc2
         }
 
@@ -183,7 +183,7 @@ extension `IETF.RFC.4122.UUID Tests`.Test.`Foundation Comparison` {
         let rfc = try IETF.RFC.`4122`.UUID("550e8400-e29b-41d4-a716-446655440000")
         let found = Foundation.UUID(uuidString: "550e8400-e29b-41d4-a716-446655440000")!
 
-        let rfc4122 = Benchmark.measure(iterations: 1000, warmup: 100, name: "RFC_4122 hash") {
+        let rfc4122 = Benchmark.measure(iterations: 1000, warmup: 100, name: "IETF_RFC_4122 hash") {
             _ = rfc.hashValue
         }
 
@@ -210,13 +210,13 @@ extension `IETF.RFC.4122.UUID Tests`.Test.`Foundation Comparison` {
             """
 
             📊 Memory Layout:
-               RFC_4122.UUID:   size=\(rfc4122Size) stride=\(rfc4122Stride) align=\(rfc4122Alignment)
+               IETF_RFC_4122.UUID:   size=\(rfc4122Size) stride=\(rfc4122Stride) align=\(rfc4122Alignment)
                Foundation.UUID: size=\(foundationSize) stride=\(foundationStride) align=\(foundationAlignment)
                Equal: \(rfc4122Size == foundationSize && rfc4122Stride == foundationStride)
             """
         )
 
-        #expect(rfc4122Size == 16, "RFC_4122.UUID should be exactly 16 bytes")
+        #expect(rfc4122Size == 16, "IETF_RFC_4122.UUID should be exactly 16 bytes")
         #expect(foundationSize == 16, "Foundation.UUID should be exactly 16 bytes")
     }
 }
@@ -242,7 +242,7 @@ private func printComparison(
     var output = """
 
         📊 \(label):
-           RFC_4122.UUID:   \(rfc) median
+           IETF_RFC_4122.UUID:   \(rfc) median
            Foundation.UUID: \(found) median
            Ratio:           \(ratioStr)
         """
