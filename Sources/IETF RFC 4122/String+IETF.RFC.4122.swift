@@ -79,7 +79,7 @@ extension IETF.RFC.`4122`.UUID {
                     unsafe writeByte(rawBytes[15])
                 } else {
 
-                    (0..<16).forEach { unsafe writeByte(rawBytes[$0]) }
+                    for element in (0..<16) { unsafe writeByte(rawBytes[element]) }
                 }
             }
 

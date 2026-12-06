@@ -254,7 +254,7 @@ extension `IETF.RFC.4122.UUID Tests`.Test.`Edge Case` {
 
     @Test
     func `Every byte value round-trips through the lower-case hyphenated form`() throws {
-        try (UInt8.min...UInt8.max).forEach { byte in
+        for byte in (UInt8.min...UInt8.max) {
             let bytes = (0..<16).map { byte &+ UInt8($0) }
             let uuid = try IETF.RFC.`4122`.UUID(bytes)
             let text = uuid.description

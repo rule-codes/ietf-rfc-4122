@@ -58,12 +58,12 @@ extension IETF.RFC.`4122`.Hash: IETF.RFC.`4122`.HashProvider {
             IETF.RFC.`4122`.Hash(
                 md5: { data in
                     var result = [UInt8](repeating: 0, count: 16)
-                    (0..<min(data.count, 16)).forEach { result[$0] = data[$0] }
+                    for element in (0..<min(data.count, 16)) { result[element] = data[element] }
                     return result
                 },
                 sha1: { data in
                     var result = [UInt8](repeating: 0, count: 20)
-                    (0..<min(data.count, 20)).forEach { result[$0] = data[$0] }
+                    for element in (0..<min(data.count, 20)) { result[element] = data[element] }
                     return result
                 }
             )
