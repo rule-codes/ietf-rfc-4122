@@ -1,6 +1,6 @@
 # ietf-rfc-4122
 
-Use this package when you parse, format or compare RFC 4122 UUIDs, or generate version 3, 4 or 5 UUIDs with a hash function or random source you provide. Start from `IETF.RFC.`4122`.UUID`. To generate UUIDs from the system's random source without wiring anything, or to use versions 6 to 8, use swift-uuids, which combines this package with ietf-rfc-9562. `IETF RFC 4122 Dependency` adds `Dependency.Values.uuid` and the UUID generator for the package dependency.
+Use this package when you parse, format or compare RFC 4122 UUIDs, or generate version 3, 4 or 5 UUIDs with a hash function or random source you provide. Start from `IETF.RFC.`4122`.UUID`. To generate UUIDs from the system's random source without wiring anything, or to use versions 6 to 8, use ietf-rfc-9562, which combines this package with ietf-rfc-9562. `IETF RFC 4122 Dependency` adds `Dependency.Values.uuid` and the UUID generator for the package dependency.
 
 ## Laws
 
