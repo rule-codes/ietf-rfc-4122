@@ -1,5 +1,5 @@
-import IETF_RFC_4122_Dependency
 import Dependency_Test_Support
+import IETF_RFC_4122_Dependency
 import Testing
 
 @Suite(.dependencies)

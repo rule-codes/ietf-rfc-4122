@@ -129,10 +129,6 @@ extension IETF.RFC.`4122`.UUID {
         }
     }
 
-    /// The scalar that starts at a UTF-8 byte offset of `string`, decoded from its UTF-8 bytes.
-    ///
-    /// The offset is the first byte that is not a hexadecimal digit. Every byte before it is
-    /// ASCII, so the offset is the first byte of a scalar.
     private static func character(at offset: Int, in string: Swift::String) -> Character {
         let utf8 = string.utf8
         var iterator = utf8[utf8.index(utf8.startIndex, offsetBy: offset)...].makeIterator()

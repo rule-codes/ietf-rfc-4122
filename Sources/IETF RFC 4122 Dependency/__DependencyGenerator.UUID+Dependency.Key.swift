@@ -14,10 +14,6 @@ extension __DependencyGenerator.UUID: Dependency.Key {
         }
     }
 
-    /// An incrementing generator starting at zero, one per dependency root.
-    ///
-    /// Each `.dependencies` test root starts its own sequence; reads outside
-    /// any such root share the default root's sequence.
     public static var testValue: Self {
         sequences.generator(for: __DependencyContext.root)
     }
