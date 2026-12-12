@@ -1,6 +1,4 @@
 import ASCII
-public import Byte
-import Standard_Library_Extensions
 
 extension IETF.RFC.`4122` {
 
@@ -97,36 +95,58 @@ extension IETF.RFC.`4122`.UUID {
 extension IETF.RFC.`4122`.UUID {
 
     private static func parse(_ string: Swift::String) throws(Error) -> Self {
-        return try parseUTF8([Byte](utf8: string), originalString: string)
+        let utf8 = string.utf8
+        let hyphenated: Bool
+        switch utf8.count {
+        case 36: hyphenated = true
+        case 32: hyphenated = false
+        default: throw .invalidLength
+        }
+
+        if hyphenated {
+            var offset = 0
+            for unit in utf8 {
+                if Self.isHyphenPosition(offset), unit != ASCII.Code.hyphen.underlying {
+                    throw .invalidFormat
+                }
+                offset += 1
+            }
+        }
+
+        var high: UInt64 = 0
+        var low: UInt64 = 0
+        var nibbles = 0
+        var offset = 0
+        for unit in utf8 {
+            defer { offset += 1 }
+            if hyphenated, Self.isHyphenPosition(offset) { continue }
+            guard let value = ASCII.Hexadecimal.value(ASCII.Code(unit)) else {
+                throw .invalidCharacter(character(at: offset, in: string), at: offset)
+            }
+            if nibbles < 16 {
+                high = high << 4 | UInt64(value)
+            } else {
+                low = low << 4 | UInt64(value)
+            }
+            nibbles += 1
+        }
+
+        return Self(
+            bytes: (
+                UInt8(truncatingIfNeeded: high >> 56), UInt8(truncatingIfNeeded: high >> 48),
+                UInt8(truncatingIfNeeded: high >> 40), UInt8(truncatingIfNeeded: high >> 32),
+                UInt8(truncatingIfNeeded: high >> 24), UInt8(truncatingIfNeeded: high >> 16),
+                UInt8(truncatingIfNeeded: high >> 8), UInt8(truncatingIfNeeded: high),
+                UInt8(truncatingIfNeeded: low >> 56), UInt8(truncatingIfNeeded: low >> 48),
+                UInt8(truncatingIfNeeded: low >> 40), UInt8(truncatingIfNeeded: low >> 32),
+                UInt8(truncatingIfNeeded: low >> 24), UInt8(truncatingIfNeeded: low >> 16),
+                UInt8(truncatingIfNeeded: low >> 8), UInt8(truncatingIfNeeded: low)
+            )
+        )
     }
 
-    private static func parseUTF8<C: Swift::Collection>(
-        _ utf8: C,
-        originalString: Swift::String
-    ) throws(Error) -> Self where C.Element == Byte, C.Index == Int {
-        let count = utf8.count
-
-        let arr: [ASCII.Code] = utf8.map { ASCII.Code($0.underlying) }
-
-        switch count {
-        case 36:
-
-            guard arr[8] == ASCII.Code.hyphen,
-                arr[13] == ASCII.Code.hyphen,
-                arr[18] == ASCII.Code.hyphen,
-                arr[23] == ASCII.Code.hyphen
-            else {
-                throw .invalidFormat
-            }
-            return try parseHyphenatedUTF8(arr, originalString: originalString)
-
-        case 32:
-
-            return try parseCompactUTF8(arr, originalString: originalString)
-
-        default:
-            throw .invalidLength
-        }
+    private static func isHyphenPosition(_ offset: Int) -> Bool {
+        offset == 8 || offset == 13 || offset == 18 || offset == 23
     }
 
     private static func character(at offset: Int, in string: Swift::String) -> Character {
@@ -137,90 +157,5 @@ extension IETF.RFC.`4122`.UUID {
             return "\u{FFFD}"
         }
         return Character(scalar)
-    }
-
-    @inline(always)
-    private static func parseHyphenatedUTF8(
-        _ codes: [ASCII.Code],
-        originalString: Swift::String
-    ) throws(Error) -> Self {
-
-        @inline(always)
-        func byte(at highPos: Int, _ lowPos: Int) throws(Error) -> UInt8 {
-            guard let high = ASCII.Hexadecimal.value(codes[highPos]),
-                let low = ASCII.Hexadecimal.value(codes[lowPos])
-            else {
-
-                let failPos = ASCII.Hexadecimal.value(codes[highPos]) == nil ? highPos : lowPos
-                throw .invalidCharacter(character(at: failPos, in: originalString), at: failPos)
-            }
-            return (high << 4) | low
-        }
-
-        return Self(
-            bytes: (
-
-                try byte(at: 0, 1),
-                try byte(at: 2, 3),
-                try byte(at: 4, 5),
-                try byte(at: 6, 7),
-
-                try byte(at: 9, 10),
-                try byte(at: 11, 12),
-
-                try byte(at: 14, 15),
-                try byte(at: 16, 17),
-
-                try byte(at: 19, 20),
-
-                try byte(at: 21, 22),
-
-                try byte(at: 24, 25),
-                try byte(at: 26, 27),
-                try byte(at: 28, 29),
-                try byte(at: 30, 31),
-                try byte(at: 32, 33),
-                try byte(at: 34, 35)
-            )
-        )
-    }
-
-    @inline(always)
-    private static func parseCompactUTF8(
-        _ codes: [ASCII.Code],
-        originalString: Swift::String
-    ) throws(Error) -> Self {
-        @inline(always)
-        func byte(at highPos: Int, _ lowPos: Int) throws(Error) -> UInt8 {
-            guard let high = ASCII.Hexadecimal.value(codes[highPos]),
-                let low = ASCII.Hexadecimal.value(codes[lowPos])
-            else {
-
-                let failPos = ASCII.Hexadecimal.value(codes[highPos]) == nil ? highPos : lowPos
-                throw .invalidCharacter(character(at: failPos, in: originalString), at: failPos)
-            }
-            return (high << 4) | low
-        }
-
-        return Self(
-            bytes: (
-                try byte(at: 0, 1),
-                try byte(at: 2, 3),
-                try byte(at: 4, 5),
-                try byte(at: 6, 7),
-                try byte(at: 8, 9),
-                try byte(at: 10, 11),
-                try byte(at: 12, 13),
-                try byte(at: 14, 15),
-                try byte(at: 16, 17),
-                try byte(at: 18, 19),
-                try byte(at: 20, 21),
-                try byte(at: 22, 23),
-                try byte(at: 24, 25),
-                try byte(at: 26, 27),
-                try byte(at: 28, 29),
-                try byte(at: 30, 31)
-            )
-        )
     }
 }
