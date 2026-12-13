@@ -95,7 +95,7 @@ extension `IETF.RFC.4122.UUID Tests`.Test.Unit {
     @Test
     func `Compact format`() throws {
         let uuid = try IETF.RFC.`4122`.UUID("550e8400-e29b-41d4-a716-446655440000")
-        #expect(uuid.string(.compact) == "550e8400e29b41d4a716446655440000")
+        #expect(uuid.string(.compacted) == "550e8400e29b41d4a716446655440000")
     }
 
     @Test

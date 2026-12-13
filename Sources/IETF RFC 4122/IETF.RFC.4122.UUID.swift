@@ -74,19 +74,6 @@ extension IETF.RFC.`4122`.UUID {
         }
     }
 
-    @available(*, deprecated, message: "rewrite: [Ordinal(UInt($0))]")
-    @_disfavoredOverload
-    public subscript(index: Int) -> UInt8 {
-        get {
-            precondition(index >= 0 && index < 16, "UUID byte index out of range")
-            return self[Ordinal(UInt(index))]
-        }
-        set {
-            precondition(index >= 0 && index < 16, "UUID byte index out of range")
-            self[Ordinal(UInt(index))] = newValue
-        }
-    }
-
     public var byteArray: [UInt8] {
         Swift::withUnsafeBytes(of: bytes) { unsafe Array($0) }
     }

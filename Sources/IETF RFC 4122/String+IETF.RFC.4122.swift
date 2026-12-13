@@ -13,12 +13,7 @@ extension IETF.RFC.`4122`.UUID {
 
         case hyphenated
 
-        case compact
-    }
-
-    @available(*, deprecated, message: "rewrite: string($0, case: $1 ? .upper : .lower)")
-    public func string(_ format: Format, uppercase: Bool) -> String {
-        string(format, case: uppercase ? .upper : .lower)
+        case compacted
     }
 
     public func string(_ format: Format, case letterCase: ASCII.Case = .lower) -> String {
