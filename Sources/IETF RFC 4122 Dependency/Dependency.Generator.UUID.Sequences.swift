@@ -5,6 +5,8 @@ extension __DependencyGenerator.UUID {
 
     internal final class Sequences: Sendable {
 
+        // swift-linter:disable:next lock without reason
+        // REASON: the dependency lookup that reaches the generators per root is synchronous, so an actor cannot hold them; a Mutex owns the list.
         private let entries = Mutex<[Entry]>([])
     }
 }
