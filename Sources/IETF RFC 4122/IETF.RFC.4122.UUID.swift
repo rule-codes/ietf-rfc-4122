@@ -107,7 +107,7 @@ extension IETF.RFC.`4122`.UUID {
         for unit in utf8 {
             defer { offset += 1 }
             if hyphenated, Self.isHyphenPosition(offset) { continue }
-            guard let value = ASCII.Hexadecimal.value(ASCII.Code(unit)) else {
+            guard unit < 0x80, let value = ASCII.Hexadecimal.value(ASCII.Code(unit)) else {
                 throw .invalidCharacter(character(at: offset, in: string), at: offset)
             }
             if nibbles < 16 {
