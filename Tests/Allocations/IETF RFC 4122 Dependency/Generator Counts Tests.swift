@@ -7,8 +7,8 @@
     extension Allocations {
         @Test
         func `incrementing keeps its counter in a class instance`() {
-            Self.record("__DependencyGenerator.UUID.incrementing", expected: 1) {
-                Benchmark.consume(__DependencyGenerator.UUID.incrementing)
+            Self.record("IETF.RFC.`4122`.UUID.Generator.incrementing", expected: 1) {
+                Benchmark.consume(IETF.RFC.`4122`.UUID.Generator.incrementing)
             }
         }
     }

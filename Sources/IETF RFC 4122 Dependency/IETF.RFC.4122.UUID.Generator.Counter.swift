@@ -1,7 +1,7 @@
 internal import Dependency
 internal import Synchronization
 
-extension __DependencyGenerator.UUID {
+extension IETF.RFC.`4122`.UUID.Generator {
 
     internal final class Counter: Sendable {
 
@@ -9,7 +9,7 @@ extension __DependencyGenerator.UUID {
     }
 }
 
-extension __DependencyGenerator.UUID.Counter {
+extension IETF.RFC.`4122`.UUID.Generator.Counter {
 
     internal func next() -> UInt64 {
         value.wrappingAdd(1, ordering: .relaxed).oldValue

@@ -1,9 +1,8 @@
-public import Dependency
 public import IETF_RFC_4122
 
-extension __DependencyGenerator {
+extension IETF.RFC.`4122`.UUID {
 
-    public struct UUID: Sendable {
+    public struct Generator: Sendable {
 
         internal let generate: @Sendable () -> IETF.RFC.`4122`.UUID
 
@@ -13,14 +12,14 @@ extension __DependencyGenerator {
     }
 }
 
-extension __DependencyGenerator.UUID {
+extension IETF.RFC.`4122`.UUID.Generator {
 
     public func callAsFunction() -> IETF.RFC.`4122`.UUID {
         generate()
     }
 }
 
-extension __DependencyGenerator.UUID {
+extension IETF.RFC.`4122`.UUID.Generator {
 
     public static func constant(_ uuid: IETF.RFC.`4122`.UUID) -> Self {
         Self { uuid }

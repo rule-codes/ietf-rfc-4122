@@ -3,7 +3,7 @@ import IETF_RFC_4122_Dependency
 import Testing
 
 @Suite(.dependencies)
-struct `Dependency.Generator.UUID Tests` {
+struct `IETF.RFC.4122.UUID.Generator Tests` {
 
     static func counter(of uuid: IETF.RFC.`4122`.UUID) -> UInt64 {
         uuid.byteArray[8...].reduce(0) { $0 << 8 | UInt64($1) }

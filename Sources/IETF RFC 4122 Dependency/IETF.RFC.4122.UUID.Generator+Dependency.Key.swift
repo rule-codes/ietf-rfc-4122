@@ -1,7 +1,7 @@
 public import Dependency
 import IETF_RFC_4122
 
-extension __DependencyGenerator.UUID: Dependency.Key {
+extension IETF.RFC.`4122`.UUID.Generator: Dependency.Key {
 
     public static var liveValue: Self {
         Self {
