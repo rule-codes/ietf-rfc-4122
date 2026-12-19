@@ -142,8 +142,7 @@ extension IETF.RFC.`4122`.UUID {
         return Self(bytes: bytes)
     }
 
-    // swift-linter:disable:next unsafe pointer in public signature
-    // REASON: the closure fills the uuid's raw storage; a MutableRawSpan form would break every caller
+    @unsafe
     public static func v4<E: Swift::Error>(
         fillRandom: (UnsafeMutableRawBufferPointer) throws(E) -> Void
     ) throws(E) -> Self {
