@@ -20,6 +20,10 @@ let package = Package(
             name: "IETF RFC 4122 Dependency",
             targets: ["IETF RFC 4122 Dependency"]
         ),
+        .library(
+            name: "IETF RFC 4122 Test Support",
+            targets: ["IETF RFC 4122 Test Support"]
+        ),
     ],
     dependencies: [
         .package(url: "https://github.com/rule-codes/ietf-rfc", branch: "main"),
@@ -60,6 +64,13 @@ let package = Package(
                 .target(name: "IETF RFC 4122"),
                 .product(name: "Dependency", package: "dependency"),
             ]
+        ),
+        .target(
+            name: "IETF RFC 4122 Test Support",
+            dependencies: [
+                .target(name: "IETF RFC 4122")
+            ],
+            path: "Tests/Support"
         ),
         .testTarget(
             name: "IETF RFC 4122 Dependency Tests",
