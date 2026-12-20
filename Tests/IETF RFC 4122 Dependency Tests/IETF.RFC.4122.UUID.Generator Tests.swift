@@ -65,7 +65,7 @@ struct `IETF.RFC.4122.UUID.Generator Tests` {
         }
     }
 
-    @Test
+    @Test(.timeLimit(.minutes(1)))
     func `Child tasks share one incrementing sequence`() async {
         let values = await withDependencies {
             $0.uuid = .incrementing
