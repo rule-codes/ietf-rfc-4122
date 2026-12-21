@@ -478,3 +478,15 @@ extension `IETF.RFC.4122.UUID Tests`.Test.`Edge Case` {
         }
     }
 }
+
+extension `IETF.RFC.4122.UUID Tests`.Test.Unit {
+
+    @Test
+    func `Random is a version 4 UUID of the RFC variant and differs between calls`() {
+        let first = IETF.RFC.`4122`.UUID.random()
+        let second = IETF.RFC.`4122`.UUID.random()
+        #expect(first != second)
+        #expect(first.description[first.description.index(first.description.startIndex, offsetBy: 14)] == "4")
+        #expect("89ab".contains(first.description[first.description.index(first.description.startIndex, offsetBy: 19)]))
+    }
+}
