@@ -42,7 +42,6 @@ let package = Package(
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(name: "ASCII", package: "ascii"),
-                .product(name: "Dependency", package: "dependency"),
             ]
         ),
         .target(

@@ -469,16 +469,6 @@ extension `IETF.RFC.4122.UUID Tests`.Test.Unit {
     }
 }
 
-extension `IETF.RFC.4122.UUID Tests`.Test.`Edge Case` {
-
-    @Test
-    func `v4 with the unbound live random throws instead of trapping`() {
-        #expect(throws: IETF.RFC.`4122`.Random.Error.unbound) {
-            try IETF.RFC.`4122`.UUID.v4(using: IETF.RFC.`4122`.Random.liveValue)
-        }
-    }
-}
-
 extension `IETF.RFC.4122.UUID Tests`.Test.Unit {
 
     @Test

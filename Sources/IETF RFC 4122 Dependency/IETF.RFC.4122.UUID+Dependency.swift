@@ -1,4 +1,5 @@
 import Dependency
+public import IETF_RFC_4122
 
 #if canImport(CryptoKit)
     extension IETF.RFC.`4122`.UUID {
