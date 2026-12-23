@@ -26,52 +26,34 @@ let package = Package(
         ),
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/ietf-rfc", branch: "main"),
-        .package(
-            url: "https://github.com/rule-codes/ascii",
-            branch: "main"
-        ),
-        .package(
-            url: "https://github.com/rule-codes/dependency",
-            branch: "main"
-        ),
+        .package(url: "https://github.com/rule-codes/ietf-rfc-9562", branch: "main")
     ],
     targets: [
         .target(
             name: "IETF RFC 4122",
             dependencies: [
-                .product(name: "IETF RFC", package: "ietf-rfc"),
-                .product(name: "ASCII", package: "ascii"),
+                .product(name: "IETF RFC 9562", package: "ietf-rfc-9562")
             ]
         ),
         .target(
             name: "IETF RFC 4122 Dependency",
             dependencies: [
                 .target(name: "IETF RFC 4122"),
-                .product(name: "Dependency", package: "dependency"),
+                .product(name: "IETF RFC 9562 Dependency", package: "ietf-rfc-9562"),
             ]
         ),
         .target(
             name: "IETF RFC 4122 Test Support",
             dependencies: [
-                .target(name: "IETF RFC 4122")
+                .target(name: "IETF RFC 4122"),
+                .product(name: "IETF RFC 9562 Test Support", package: "ietf-rfc-9562"),
             ],
             path: "Tests/Support"
-        ),
-        .testTarget(
-            name: "IETF RFC 4122 Dependency Tests",
-            dependencies: [
-                .target(name: "IETF RFC 4122 Dependency"),
-                .product(name: "Dependency Test Support", package: "dependency"),
-            ]
         ),
         .testTarget(
             name: "IETF RFC 4122 Tests",
             dependencies: [
                 .target(name: "IETF RFC 4122")
-            ],
-            exclude: [
-                "IETF.RFC.4122.UUID Foundation Comparison Tests.swift"
             ]
         ),
     ],

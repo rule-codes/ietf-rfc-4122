@@ -1,5 +1,5 @@
-public import IETF_RFC
+public import IETF_RFC_9562
 
 extension IETF.RFC {
-    public enum `4122` {}
+    public typealias `4122` = `9562`
 }
