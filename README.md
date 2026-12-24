@@ -1,6 +1,6 @@
 # ietf-rfc-4122
 
-The old name of ietf-rfc-9562: use that package. This one only forwards to it and is archived once nothing uses it.
+Use this package when you parse, format or compare RFC 4122 UUIDs, or generate version 3, 4 or 5 UUIDs with a hash function or random source you provide.
 
 Class: standard.
 
