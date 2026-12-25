@@ -25,8 +25,15 @@ let package = Package(
             targets: ["IETF RFC 4122 Test Support"]
         ),
     ],
+    traits: [
+        .trait(name: "Dependency", description: "IETF RFC 4122 Dependency: the dependency values of IETF RFC 9562 Dependency under the RFC 4122 names")
+    ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/ietf-rfc-9562", branch: "main")
+        .package(
+            url: "https://github.com/rule-codes/ietf-rfc-9562",
+            branch: "main",
+            traits: [.trait(name: "Dependency", condition: .when(traits: ["Dependency"]))]
+        )
     ],
     targets: [
         .target(
@@ -39,7 +46,7 @@ let package = Package(
             name: "IETF RFC 4122 Dependency",
             dependencies: [
                 .target(name: "IETF RFC 4122"),
-                .product(name: "IETF RFC 9562 Dependency", package: "ietf-rfc-9562"),
+                .product(name: "IETF RFC 9562 Dependency", package: "ietf-rfc-9562", condition: .when(traits: ["Dependency"])),
             ]
         ),
         .target(
