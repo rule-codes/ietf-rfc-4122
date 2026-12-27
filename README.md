@@ -10,8 +10,6 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 - `.package(url: "https://github.com/rule-codes/ietf-rfc-4122", branch: "main")`
 - `.product(name: "IETF RFC 4122", package: "ietf-rfc-4122")`
-- `.product(name: "IETF RFC 4122 Dependency", package: "ietf-rfc-4122")`, which needs `traits: ["Dependency"]` on the `.package` line
-- `.product(name: "IETF RFC 4122 Test Support", package: "ietf-rfc-4122")`
 
 Module `Either` here has the same name as the one of pointfreeco/swift-prelude; to use both, write:
 
@@ -32,12 +30,6 @@ Module `Tagged` here has the same name as the one of pointfreeco/swift-tagged; t
 ## Products
 
 - `IETF RFC 4122` (library)
-- `IETF RFC 4122 Dependency` (library)
-- `IETF RFC 4122 Test Support` (library)
-
-## Traits
-
-- `Dependency`
 
 ## Platforms
 

@@ -15,25 +15,10 @@ let package = Package(
         .library(
             name: "IETF RFC 4122",
             targets: ["IETF RFC 4122"]
-        ),
-        .library(
-            name: "IETF RFC 4122 Dependency",
-            targets: ["IETF RFC 4122 Dependency"]
-        ),
-        .library(
-            name: "IETF RFC 4122 Test Support",
-            targets: ["IETF RFC 4122 Test Support"]
-        ),
-    ],
-    traits: [
-        .trait(name: "Dependency", description: "IETF RFC 4122 Dependency: the dependency values of IETF RFC 9562 Dependency under the RFC 4122 names")
+        )
     ],
     dependencies: [
-        .package(
-            url: "https://github.com/rule-codes/ietf-rfc-9562",
-            branch: "main",
-            traits: [.trait(name: "Dependency", condition: .when(traits: ["Dependency"]))]
-        )
+        .package(url: "https://github.com/rule-codes/ietf-rfc-9562", branch: "main")
     ],
     targets: [
         .target(
@@ -41,21 +26,6 @@ let package = Package(
             dependencies: [
                 .product(name: "IETF RFC 9562", package: "ietf-rfc-9562")
             ]
-        ),
-        .target(
-            name: "IETF RFC 4122 Dependency",
-            dependencies: [
-                .target(name: "IETF RFC 4122"),
-                .product(name: "IETF RFC 9562 Dependency", package: "ietf-rfc-9562", condition: .when(traits: ["Dependency"])),
-            ]
-        ),
-        .target(
-            name: "IETF RFC 4122 Test Support",
-            dependencies: [
-                .target(name: "IETF RFC 4122"),
-                .product(name: "IETF RFC 9562 Test Support", package: "ietf-rfc-9562"),
-            ],
-            path: "Tests/Support"
         ),
         .testTarget(
             name: "IETF RFC 4122 Tests",
